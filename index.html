@@ -15,7 +15,6 @@
       --mid: #6b7280;
       --border: rgba(26,31,46,0.1);
       --accent: #1f8776;
-      --accent-dark: #176659;
       --dark-btn: #2d2d2d;
     }
     html { scroll-behavior: smooth; }
@@ -27,7 +26,7 @@
       text-align: center; padding: 5rem 5%;
     }
     .hero-logo {
-      width: 50%; max-width: 380px; margin-bottom: 2.5rem;
+      width: 25%; max-width: 220px; margin-bottom: 2.5rem;
       opacity: 0; animation: fadeUp 0.7s 0.1s forwards;
     }
     .hero h1 {
@@ -44,7 +43,6 @@
       opacity: 0; animation: fadeUp 0.7s 0.4s forwards;
     }
     .hero-actions {
-      display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; justify-content: center;
       opacity: 0; animation: fadeUp 0.7s 0.55s forwards;
     }
     .btn-primary {
@@ -55,80 +53,6 @@
       transition: background 0.2s, transform 0.15s; letter-spacing: 0.03em;
     }
     .btn-primary:hover { background: #111; transform: translateY(-1px); }
-    .btn-secondary {
-      font-size: 0.88rem; font-weight: 400; color: var(--mid);
-      background: none; border: none; cursor: pointer;
-      text-decoration: underline; text-underline-offset: 3px;
-      text-decoration-color: transparent;
-      transition: color 0.2s, text-decoration-color 0.2s;
-    }
-    .btn-secondary:hover { color: var(--ink); text-decoration-color: var(--ink); }
-
-    .certs {
-      display: flex; align-items: center; justify-content: center; gap: 3rem;
-      flex-wrap: wrap; padding: 3rem 5%;
-      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      opacity: 0; animation: fadeUp 0.7s 0.7s forwards;
-    }
-    .cert-img {
-      height: 64px; width: auto; object-fit: contain;
-      opacity: 0.85; transition: opacity 0.2s;
-    }
-    .cert-img:hover { opacity: 1; }
-    .cert-placeholder {
-      height: 64px; width: 100px;
-      border: 1.5px dashed rgba(26,31,46,0.2); border-radius: 4px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.6rem; color: var(--mid); letter-spacing: 0.06em;
-      text-transform: uppercase; text-align: center; padding: 0.5rem;
-    }
-
-    .props {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 0; padding: 5rem 5%; max-width: 900px; margin: 0 auto;
-    }
-    .prop {
-      padding: 2rem; border-right: 1px solid var(--border);
-      opacity: 0; transform: translateY(20px);
-    }
-    .prop:last-child { border-right: none; }
-    .prop.visible { animation: fadeUp 0.6s forwards; }
-    .prop-num {
-      font-size: 3.2rem; font-weight: 700; color: var(--accent);
-      line-height: 1; margin-bottom: 0.5rem;
-    }
-    .prop h3 {
-      font-size: 0.82rem; font-weight: 500; text-transform: uppercase;
-      letter-spacing: 0.1em; margin-bottom: 0.5rem;
-    }
-    .prop p { font-size: 0.88rem; font-weight: 300; line-height: 1.6; color: var(--mid); }
-
-    .clients { background: var(--ink); padding: 5rem 5%; text-align: center; }
-    .clients-label {
-      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em;
-      text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 3rem;
-    }
-    .client-logos {
-      display: flex; align-items: center; justify-content: center;
-      flex-wrap: wrap; gap: 3rem 5rem;
-    }
-    .client-img {
-      height: 36px; width: auto; object-fit: contain;
-      filter: brightness(0) invert(1); opacity: 0.35;
-      transition: opacity 0.2s;
-    }
-    .client-img:hover { opacity: 0.75; }
-    .client-placeholder {
-      height: 36px; width: 110px;
-      border: 1px dashed rgba(255,255,255,0.2); border-radius: 3px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.58rem; color: rgba(255,255,255,0.3);
-      letter-spacing: 0.08em; text-transform: uppercase;
-    }
-    .clients-sub {
-      font-size: 0.8rem; color: rgba(255,255,255,0.25);
-      margin-top: 3rem; font-style: italic;
-    }
 
     footer {
       border-top: 1px solid var(--border); padding: 2rem 5%;
@@ -142,12 +66,6 @@
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(18px); }
       to   { opacity: 1; transform: translateY(0); }
-    }
-    @media (max-width: 640px) {
-      .props { grid-template-columns: 1fr; }
-      .prop { border-right: none; border-bottom: 1px solid var(--border); }
-      .prop:last-child { border-bottom: none; }
-      footer { flex-direction: column; }
     }
   </style>
 </head>
@@ -165,54 +83,7 @@
         <path d="M3 8h10M9 4l4 4-4 4"/>
       </svg>
     </a>
-    <button class="btn-secondary" onclick="document.getElementById('clients').scrollIntoView({behavior:'smooth'})">See who we've worked with</button>
   </div>
-</section>
-
-<div class="certs">
-  <img src="b-corp-logo.png" alt="Certified B Corp" class="cert-img"
-       onerror="this.outerHTML='<div class=\'cert-placeholder\'>b-corp-logo.png</div>'" />
-  <img src="climate-neutral-logo.png" alt="Climate Neutral Certified" class="cert-img"
-       onerror="this.outerHTML='<div class=\'cert-placeholder\'>climate-neutral-logo.png</div>'" />
-  <img src="1pftp-logo.png" alt="1% for the Planet" class="cert-img"
-       onerror="this.outerHTML='<div class=\'cert-placeholder\'>1pftp-logo.png</div>'" />
-</div>
-
-<section class="props" id="props">
-  <div class="prop">
-    <div class="prop-num">10+</div>
-    <h3>Years of Craft</h3>
-    <p>Manufacturing premium custom hats since 2015 for brands across 40+ countries.</p>
-  </div>
-  <div class="prop">
-    <div class="prop-num">100%</div>
-    <h3>Recycled Materials</h3>
-    <p>Upcycled fabrics & recycled components. The lowest carbon footprint in the industry — verified.</p>
-  </div>
-  <div class="prop">
-    <div class="prop-num">30 pcs</div>
-    <h3>Minimum Order</h3>
-    <p>Start small or go big — flexible MOQ with no compromise on quality or sustainability.</p>
-  </div>
-</section>
-
-<section class="clients" id="clients">
-  <p class="clients-label">Trusted by industry leaders</p>
-  <div class="client-logos">
-    <img src="google.png" alt="Google" class="client-img"
-         onerror="this.outerHTML='<div class=\'client-placeholder\'>google.png</div>'" />
-    <img src="ikea.png" alt="IKEA" class="client-img"
-         onerror="this.outerHTML='<div class=\'client-placeholder\'>ikea.png</div>'" />
-    <img src="world-bank.png" alt="World Bank Group" class="client-img"
-         onerror="this.outerHTML='<div class=\'client-placeholder\'>world-bank.png</div>'" />
-    <img src="qatar-airways.png" alt="Qatar Airways" class="client-img"
-         onerror="this.outerHTML='<div class=\'client-placeholder\'>qatar-airways.png</div>'" />
-    <img src="shopify.png" alt="Shopify" class="client-img"
-         onerror="this.outerHTML='<div class=\'client-placeholder\'>shopify.png</div>'" />
-    <img src="cisco.png" alt="Cisco" class="client-img"
-         onerror="this.outerHTML='<div class=\'client-placeholder\'>cisco.png</div>'" />
-  </div>
-  <p class="clients-sub">…and hundreds of brands from around the world since 2015.</p>
 </section>
 
 <footer>
@@ -224,17 +95,5 @@
   </div>
 </footer>
 
-<script>
-  const props = document.querySelectorAll('.prop');
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 120);
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.15 });
-  props.forEach(p => obs.observe(p));
-</script>
 </body>
 </html>
